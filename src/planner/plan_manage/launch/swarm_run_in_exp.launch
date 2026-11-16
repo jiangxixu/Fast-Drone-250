@@ -14,7 +14,7 @@
     <!-- 链式组网：指向下一台机的IP，最后一台可以指回第一台（安全空操作，不影响逻辑） -->
     <arg name="next_drone_ip" default="127.0.0.1"/>
     <!-- 三台机同一个子网的广播地址 -->
-    <arg name="broadcast_ip" default="127.0.0.255"/>
+    <arg name="broadcast_ip" default="192.168.1.255"/>
 
     <!-- 单机模式下用RViz点2D Nav Goal（flight_type=1）在多机场景不现实，
          默认换成flight_type=2，直接用下面的point0作为这台机的目标点 -->
