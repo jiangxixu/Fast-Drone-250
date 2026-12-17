@@ -20,13 +20,20 @@ find_package(catkin REQUIRED COMPONENTS
   traj_utils
   message_generation
   cv_bridge
+  nav_msgs
 )
 
 # catkin_package(CATKIN_DEPENDS message_runtime)
 catkin_package(
  INCLUDE_DIRS include
  LIBRARIES ego_planner
- CATKIN_DEPENDS plan_env path_searching bspline_opt traj_utils 
+  CATKIN_DEPENDS
+   nav_msgs
+   quadrotor_msgs
+   plan_env
+   path_searching
+   bspline_opt
+   traj_utils
 #  DEPENDS system_lib
 )
 
@@ -53,4 +60,18 @@ add_executable(traj_server src/traj_server.cpp)
 target_link_libraries(traj_server ${catkin_LIBRARIES})
 #add_dependencies(traj_server ${${PROJECT_NAME}_EXPORTED_TARGETS})
 
+# Swarm coordinate frame adapter
+add_executable(
+    swarm_frame_adapter
+    src/swarm_frame_adapter.cpp
+)
 
+target_link_libraries(
+    swarm_frame_adapter
+    ${catkin_LIBRARIES}
+)
+
+add_dependencies(
+    swarm_frame_adapter
+    ${catkin_EXPORTED_TARGETS}
+)

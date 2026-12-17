@@ -15,6 +15,7 @@
     <arg name="next_drone_ip" default="127.0.0.1"/>
     <!-- 三台机同一个子网的广播地址 -->
     <arg name="broadcast_ip" default="192.168.1.255"/>
+    <arg name="y_offset" default="0.0"/>
 
     <!-- 单机模式下用RViz点2D Nav Goal（flight_type=1）在多机场景不现实，
          默认换成flight_type=2，直接用下面的point0作为这台机的目标点 -->
@@ -28,10 +29,23 @@
     <arg name="map_size_x" value="100"/>
     <arg name="map_size_y" value="50"/>
     <arg name="map_size_z" value="3.0"/>
-    <arg name="odom_topic" value="/vins_fusion/imu_propagate"/>
+    <arg name="odom_topic" value="/swarm/odom"/>
 
     <!-- 集群避碰安全余量：VIO有漂移，实机比默认0.5给大一点 -->
     <arg name="swarm_clearance" default="0.8"/>
+
+    
+    <!-- 坐标转换节点 -->
+    <node pkg="ego_planner"
+        type="swarm_frame_adapter"
+        name="swarm_frame_adapter"
+        output="screen">
+
+        <param name="y_offset"
+            value="$(arg y_offset)"
+            type="double"/>
+
+    </node>
 
     <!-- main algorithm params：注意这里include的是 advanced_param_exp_swarm.xml，
          不是原来的advanced_param_exp.xml —— 差异只有两处：
@@ -89,6 +103,7 @@
          直接发到全局 /position_cmd，本机px4ctrl的run_ctrl.launch会去接这个话题 -->
     <node pkg="ego_planner" name="drone_$(arg drone_id)_traj_server" type="traj_server" output="screen">
         <remap from="~planning/bspline" to="drone_$(arg drone_id)_planning/bspline"/>
+        <remap from="/position_cmd" to="/swarm/position_cmd"/>
         <param name="traj_server/time_forward" value="1.0" type="double"/>
     </node>
 
